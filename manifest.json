@@ -1,0 +1,44 @@
+{
+  "name": "YouTubePlus",
+  "description": "Advanced analytics, cosmetics, and productivity boosts for YouTube.",
+  "version": "0.1.0",
+  "manifest_version": 3,
+  "permissions": [
+    "storage",
+    "tabs",
+    "identity",
+    "notifications",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://www.googleapis.com/youtube/*",
+    "https://api.youtubeplus.example.com/*"
+  ],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "YouTubePlus",
+    "default_popup": "popup/index.html"
+  },
+  "options_page": "options/index.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "content/watchTracker.js",
+        "content/uiInjector.js",
+        "content/customShortcuts.js",
+        "content/multiview.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

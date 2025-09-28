@@ -1,0 +1,29 @@
+{
+  "name": "youtubeplus-extension",
+  "version": "0.1.0",
+  "description": "Chrome MV3 extension that augments YouTube with advanced stats, cosmetics, and productivity tooling.",
+  "author": "YouTubePlus Team",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "clean": "rimraf dist",
+    "copy": "node scripts/copy-static.mjs",
+    "build": "npm run clean && tsup && npm run copy",
+    "dev": "npm run clean && npm run copy && tsup --watch --onSuccess \"node scripts/copy-static.mjs\"",
+    "postinstall": "node scripts/generate-assets.mjs",
+    "lint": "echo 'Linting coming soon'",
+    "test": "echo 'Tests coming soon'"
+  },
+  "dependencies": {
+    "date-fns": "^3.6.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.249",
+    "@types/node": "^20.14.9",
+    "chokidar": "^3.6.0",
+    "glob": "^11.0.0",
+    "rimraf": "^5.0.7",
+    "tsup": "^7.2.0",
+    "typescript": "^5.5.4"
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTubePlus – Options</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Paramètres YouTubePlus</h1>
+      <section>
+        <h2>Automatisation</h2>
+        <label>
+          <span>Like automatique après (secondes)</span>
+          <input type="number" id="auto-like" min="5" step="5" />
+        </label>
+      </section>
+      <section>
+        <h2>Commentaires rapides</h2>
+        <label for="quick-comments">Liste (une phrase par ligne)</label>
+        <textarea id="quick-comments" rows="6" placeholder="Super vidéo ! 🔥&#10;Merci pour le partage !"></textarea>
+        <button id="restore-defaults" type="button">Restaurer</button>
+      </section>
+      <section>
+        <h2>Productivité</h2>
+        <label>
+          <span>Durée du timer (minutes)</span>
+          <input type="number" id="timer" min="5" step="5" />
+        </label>
+        <label>
+          <input type="checkbox" id="focus-mode" />
+          <span>Activer le mode focus</span>
+        </label>
+      </section>
+      <button id="save" type="button">Enregistrer</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

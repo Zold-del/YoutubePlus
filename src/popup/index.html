@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTubePlus</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>YouTubePlus</h1>
+        <label class="sr-only" for="tier-select">Choisir une offre</label>
+        <select id="tier-select" aria-label="Choisir une offre">
+          <option value="free">Gratuit</option>
+          <option value="plus">YouTubePlus</option>
+          <option value="premium">Premium</option>
+        </select>
+      </header>
+      <section class="stats">
+        <h2>Statistiques</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="label">Aujourd'hui</span>
+            <span class="value" id="stat-today">0m</span>
+          </div>
+          <div class="stat">
+            <span class="label">Cette semaine</span>
+            <span class="value" id="stat-week">0m</span>
+          </div>
+          <div class="stat">
+            <span class="label">Ce mois</span>
+            <span class="value" id="stat-month">0m</span>
+          </div>
+        </div>
+        <div class="stat-breakdown">
+          <div>
+            <span class="label">Vidéos longues</span>
+            <span class="value" id="count-long">0</span>
+          </div>
+          <div>
+            <span class="label">Shorts</span>
+            <span class="value" id="count-short">0</span>
+          </div>
+          <div>
+            <span class="label">Lives</span>
+            <span class="value" id="count-live">0</span>
+          </div>
+        </div>
+      </section>
+      <section class="leaderboards">
+        <h2>Chaînes les plus vues</h2>
+        <ol id="channel-list"></ol>
+      </section>
+      <section class="quick-comments">
+        <div class="section-header">
+          <h2>Commentaires rapides</h2>
+          <button id="open-options" type="button">Modifier</button>
+        </div>
+        <div id="quick-comment-list" class="pill-row"></div>
+        <p class="hint">Clique pour copier un commentaire puis colle-le directement dans YouTube.</p>
+      </section>
+      <section class="rewards">
+        <h2>Récompenses</h2>
+        <div class="progress-row">
+          <div class="progress">
+            <div id="reward-progress" class="progress-bar"></div>
+          </div>
+          <span id="reward-points" class="value">0 pts</span>
+        </div>
+        <p id="reward-next" class="hint">Encore 100 pts pour débloquer le prochain cosmétique.</p>
+      </section>
+      <section class="productivity">
+        <h2>Productivité</h2>
+        <div class="productivity-grid">
+          <div>
+            <span class="label">Timer</span>
+            <span class="value" id="productivity-timer">25 min</span>
+          </div>
+          <div>
+            <span class="label">Mode focus</span>
+            <span class="value" id="productivity-focus">Désactivé</span>
+          </div>
+        </div>
+        <p class="hint premium-hint">Boost Focus & exports PDF disponibles dans YouTubePlus Premium.</p>
+      </section>
+      <section class="upgrade" id="upgrade-section">
+        <h2>Passer à Premium</h2>
+        <div class="upgrade-options">
+          <button id="upgrade-plus" class="upgrade-btn" data-tier="plus">
+            <div class="tier-name">YouTubePlus</div>
+            <div class="tier-price">9,99€/mois</div>
+            <div class="tier-features">Thèmes exclusifs • Commentaires Pro</div>
+          </button>
+          <!-- Premium tier disabled for now -->
+          <!--
+          <button id="upgrade-premium" class="upgrade-btn premium" data-tier="premium">
+            <div class="tier-name">Premium</div>
+            <div class="tier-price">19,99€/mois</div>
+            <div class="tier-features">Tout inclus • Focus Mode • Export PDF</div>
+          </button>
+          -->
+        </div>
+        <button id="refresh-license" class="refresh-btn">Vérifier l'achat</button>
+        <p class="hint" id="license-status">Licence: Gratuite</p>
+      </section>
+      <section class="themes">
+        <h2>Thèmes</h2>
+        <div id="theme-grid"></div>
+      </section>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
